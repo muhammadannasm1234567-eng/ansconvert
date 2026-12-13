@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: ansconvert
+    runtime: docker
+    plan: free
+    autoDeploy: true
+    envVars:
+      - key: PORT
+        value: 3456
