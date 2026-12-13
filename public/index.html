@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#050d24" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="AnsConvert" />
+  <title>AnsConvert — Convert Link ke MP3, Video MP4 &amp; Transkrip</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="logo-180.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+  <div class="bg-stage" aria-hidden="true">
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+  </div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo-wrap">
+          <img src="logo.png" alt="Logo AnsConvert" class="brand-logo" />
+        </div>
+        <div>
+          <span class="brand-name">Ans<span class="brand-name-accent">Convert</span></span>
+          <span class="brand-tag" id="modeBadge">Web & Desktop App</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn-ghost hidden" id="serverSettingsBtn" title="Ubah alamat server cloud">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+          <span>Server</span>
+        </button>
+        <button type="button" class="btn-ghost btn-install hidden" id="installPwaBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span>Instal App</span>
+        </button>
+        <button type="button" class="btn-ghost" id="mobileGuideBtn" title="Buka & instal di HP Android atau iPhone">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
+            <line x1="12" y1="18" x2="12.01" y2="18" />
+          </svg>
+          <span>Buka di HP</span>
+        </button>
+        <button type="button" class="btn-ghost" id="openFolderBtn" title="Buka folder hasil download">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+          </svg>
+          <span>Buka Folder</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section class="hero">
+        <h1>Convert Link ke <span class="gradient-text">Audio, Video MP4 &amp; Transkrip</span></h1>
+        <p class="subtitle">
+          Tempel link YouTube, TikTok, Instagram Reels, Facebook, SoundCloud, atau X/Twitter untuk diunduh sebagai MP3, video MP4, atau transkrip teks &amp; subtitle otomatis.
+        </p>
+        <div class="platform-strip" id="platformStrip" aria-label="Platform yang didukung">
+          <button type="button" class="platform-chip" data-example="https://www.youtube.com/watch?v=...">YouTube</button>
+          <button type="button" class="platform-chip" data-example="https://www.tiktok.com/@username/video/... atau https://vt.tiktok.com/...">TikTok</button>
+          <button type="button" class="platform-chip" data-example="https://www.instagram.com/reel/...">Instagram Reels</button>
+          <button type="button" class="platform-chip" data-example="https://www.facebook.com/reel/...">Facebook</button>
+          <button type="button" class="platform-chip" data-example="https://soundcloud.com/artist/track">SoundCloud</button>
+          <button type="button" class="platform-chip" data-example="https://x.com/user/status/...">X / Twitter</button>
+        </div>
+      </section>
+
+      <section class="card converter-card">
+        <form id="convertForm" novalidate>
+          <div class="input-group">
+            <label for="urlInput" class="sr-only">Link Video atau Audio</label>
+            <div class="url-bar">
+              <span class="url-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                </svg>
+              </span>
+              <input
+                id="urlInput"
+                type="url"
+                placeholder="Tempel link YouTube, TikTok, atau Instagram di sini..."
+                autocomplete="off"
+                spellcheck="false"
+                required
+              />
+              <button type="button" class="btn-inline" id="pasteBtn" title="Tempel dari clipboard">
+                Tempel
+              </button>
+              <button type="button" class="btn-inline btn-inspect" id="inspectBtn">
+                Cek Link
+              </button>
+            </div>
+          </div>
+
+          <div id="previewCard" class="preview-card hidden" aria-live="polite">
+            <div class="preview-thumb-wrap">
+              <img id="previewThumb" src="" alt="Thumbnail video" />
+              <span id="previewDuration" class="duration-badge"></span>
+            </div>
+            <div class="preview-info">
+              <div class="preview-meta">
+                <span id="previewPlatform" class="platform-pill">YouTube</span>
+                <span id="previewUploader" class="uploader-text"></span>
+              </div>
+              <h2 id="previewTitle" class="preview-title"></h2>
+            </div>
+          </div>
+
+          <div class="mode-switch" id="modeSwitch" role="tablist" aria-label="Jenis Output">
+            <button type="button" class="mode-tab active" data-mode="audio" role="tab" aria-selected="true">
+              Audio (MP3 / WAV)
+            </button>
+            <button type="button" class="mode-tab" data-mode="video" role="tab" aria-selected="false">
+              Video (MP4 / MKV)
+            </button>
+            <button type="button" class="mode-tab" data-mode="transcript" role="tab" aria-selected="false">
+              Transkrip (Teks / SRT)
+            </button>
+          </div>
+
+          <div class="options-grid">
+            <div class="option-block">
+              <span class="option-label">Format Output</span>
+              <div class="pill-group" id="audioFormatGroup" role="radiogroup" aria-label="Format Audio">
+                <button type="button" class="pill active" data-format="mp3">MP3</button>
+                <button type="button" class="pill" data-format="m4a">M4A</button>
+                <button type="button" class="pill" data-format="wav">WAV</button>
+                <button type="button" class="pill" data-format="flac">FLAC</button>
+                <button type="button" class="pill" data-format="opus">OPUS</button>
+              </div>
+              <div class="pill-group hidden" id="videoFormatGroup" role="radiogroup" aria-label="Format Video">
+                <button type="button" class="pill active" data-format="mp4">MP4</button>
+                <button type="button" class="pill" data-format="mkv">MKV</button>
+                <button type="button" class="pill" data-format="webm">WEBM</button>
+              </div>
+              <div class="pill-group hidden" id="transcriptFormatGroup" role="radiogroup" aria-label="Format Transkrip">
+                <button type="button" class="pill active" data-format="txt">TXT</button>
+                <button type="button" class="pill" data-format="srt">SRT</button>
+                <button type="button" class="pill" data-format="vtt">VTT</button>
+                <button type="button" class="pill" data-format="json">JSON</button>
+              </div>
+            </div>
+
+            <div class="option-block" id="bitrateBlock">
+              <span class="option-label">Kualitas Audio</span>
+              <div class="pill-group" id="bitrateGroup" role="radiogroup" aria-label="Kualitas Audio">
+                <button type="button" class="pill active" data-bitrate="320">320 kbps</button>
+                <button type="button" class="pill" data-bitrate="256">256 kbps</button>
+                <button type="button" class="pill" data-bitrate="192">192 kbps</button>
+                <button type="button" class="pill" data-bitrate="128">128 kbps</button>
+              </div>
+            </div>
+
+            <div class="option-block hidden" id="resolutionBlock">
+              <span class="option-label">Resolusi Video</span>
+              <div class="pill-group" id="resolutionGroup" role="radiogroup" aria-label="Resolusi Video">
+                <button type="button" class="pill" data-resolution="best">Terbaik</button>
+                <button type="button" class="pill active" data-resolution="1080">1080p</button>
+                <button type="button" class="pill" data-resolution="720">720p</button>
+                <button type="button" class="pill" data-resolution="480">480p</button>
+                <button type="button" class="pill" data-resolution="360">360p</button>
+              </div>
+            </div>
+
+            <div class="option-block hidden" id="transcriptOptionsBlock">
+              <span class="option-label">Bahasa &amp; Engine AI</span>
+              <div class="transcript-selects">
+                <select id="transcriptLangSelect" aria-label="Bahasa Transkrip">
+                  <option value="id" selected>Bahasa Indonesia</option>
+                  <option value="en">Bahasa Inggris</option>
+                  <option value="auto">Otomatis (Subtitle / ID)</option>
+                  <option value="ms">Bahasa Melayu</option>
+                  <option value="ja">Bahasa Jepang</option>
+                  <option value="ko">Bahasa Korea</option>
+                  <option value="ar">Bahasa Arab</option>
+                  <option value="zh">Bahasa Mandarin</option>
+                </select>
+                <select id="transcriptMethodSelect" aria-label="Metode Transkrip">
+                  <option value="auto" selected>Otomatis (Subtitle dulu, lalu Whisper AI)</option>
+                  <option value="whisper">Selalu Whisper AI (Speech-to-Text)</option>
+                </select>
+                <select id="whisperModelSelect" aria-label="Model Whisper AI">
+                  <option value="base" selected>Whisper Base (Akurat)</option>
+                  <option value="tiny">Whisper Tiny (Cepat)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <details class="advanced-options">
+            <summary>
+              <span>Opsi Lanjutan (Cover Art & Potong Durasi)</span>
+              <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </summary>
+            <div class="advanced-body">
+              <label class="toggle-row" id="embedThumbRow">
+                <input type="checkbox" id="embedThumbInput" checked />
+                <span>Sematkan thumbnail sebagai Cover Art & metadata lagu</span>
+              </label>
+              <div class="trim-row">
+                <div class="trim-field">
+                  <label for="startTimeInput">Mulai dari (opsional)</label>
+                  <input id="startTimeInput" type="text" placeholder="contoh: 00:30" />
+                </div>
+                <div class="trim-field">
+                  <label for="endTimeInput">Sampai (opsional)</label>
+                  <input id="endTimeInput" type="text" placeholder="contoh: 03:45" />
+                </div>
+              </div>
+              <div class="cookies-section">
+                <div class="cookies-header">
+                  <label for="cookiesBrowserSelect">Cookies (opsional untuk Instagram / konten privat)</label>
+                  <span id="cookiesStatusBadge" class="cookies-badge hidden">cookies.txt aktif</span>
+                </div>
+                <div class="cookies-controls">
+                  <select id="cookiesBrowserSelect">
+                    <option value="">Tanpa Cookies (Link Publik)</option>
+                    <option value="firefox">Ambil dari Mozilla Firefox</option>
+                    <option value="chrome">Ambil dari Google Chrome</option>
+                    <option value="edge">Ambil dari Microsoft Edge</option>
+                    <option value="brave">Ambil dari Brave</option>
+                    <option value="file">Gunakan file cookies.txt tersimpan</option>
+                  </select>
+                  <button type="button" class="btn-inline" id="toggleCookiesTxtBtn">Isi cookies.txt</button>
+                </div>
+                <div id="cookiesTxtBox" class="cookies-txt-box hidden">
+                  <textarea id="cookiesTxtInput" rows="4" placeholder="Tempel isi cookies.txt (format Netscape) dari ekstensi Get cookies.txt LOCALLY..."></textarea>
+                  <div class="cookies-txt-actions">
+                    <button type="button" class="btn-inline btn-inspect" id="saveCookiesTxtBtn">Simpan cookies.txt</button>
+                    <button type="button" class="btn-inline" id="clearCookiesTxtBtn">Hapus</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <div id="formError" class="alert-error hidden" role="alert"></div>
+
+          <button type="submit" class="btn-primary" id="convertBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span id="convertBtnLabel">Convert &amp; Download Audio</span>
+          </button>
+        </form>
+      </section>
+
+      <section id="activeJobsSection" class="jobs-section hidden">
+        <div class="section-header">
+          <h3>Proses Konversi</h3>
+        </div>
+        <div id="jobsList" class="jobs-list"></div>
+      </section>
+
+      <section class="card history-card">
+        <div class="section-header">
+          <div>
+            <h3>Riwayat File Tersimpan</h3>
+            <p class="section-sub">Putar langsung atau unduh ulang audio &amp; video yang sudah dikonversi.</p>
+          </div>
+          <button type="button" class="btn-ghost btn-sm" id="refreshHistoryBtn">Muat Ulang</button>
+        </div>
+
+        <div id="historyList" class="history-list">
+          <div class="empty-state">Belum ada file yang dikonversi.</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="mobileModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="mobileModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="mobileModalTitle">Buka &amp; Instal AnsConvert di HP</h3>
+        <button type="button" class="btn-ghost btn-sm" id="closeMobileModalBtn">Tutup</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-tabs" id="mobileTabSwitch" role="tablist">
+          <button type="button" class="mode-tab active" data-mobile-tab="android" role="tab" aria-selected="true">Android</button>
+          <button type="button" class="mode-tab" data-mobile-tab="ios" role="tab" aria-selected="false">iPhone (iOS)</button>
+        </div>
+
+        <div class="qr-wrap">
+          <img id="mobileQrImg" src="" alt="QR Code untuk buka di HP" />
+        </div>
+        <div class="android-url-box">
+          <input id="mobileLanUrl" type="text" readonly value="Memuat alamat Wi-Fi..." />
+          <button type="button" class="btn-inline btn-inspect" id="copyMobileUrlBtn">Salin</button>
+        </div>
+
+        <div id="androidTabPanel" class="mobile-tab-panel">
+          <a href="/api/download-apk" download="AnsConvert-Cloud.apk" class="btn-download" style="justify-content:center; width:100%;">
+            Download AnsConvert-Cloud.apk (Ringan)
+          </a>
+          <ol class="android-steps">
+            <li>Pastikan HP Android dan laptop ini terhubung ke <strong>Wi-Fi yang sama</strong>.</li>
+            <li>Scan QR di atas atau buka alamat tersebut di <strong>Chrome Android</strong>, lalu tap <strong>Download File AnsConvert.apk</strong> untuk instal aplikasi native.</li>
+            <li>Atau pilih menu <strong>&#8942;</strong> di Chrome → <strong>Instal aplikasi</strong> (PWA).</li>
+          </ol>
+        </div>
+
+        <div id="iosTabPanel" class="mobile-tab-panel hidden">
+          <a href="/api/ios-profile" download="AnsConvert-iPhone.mobileconfig" class="btn-download" style="justify-content:center; width:100%;">
+            Download WebClip iPhone (.mobileconfig)
+          </a>
+          <ol class="android-steps">
+            <li>Pastikan iPhone dan laptop ini terhubung ke <strong>Wi-Fi yang sama</strong>.</li>
+            <li>Scan QR di atas atau buka alamat tersebut di <strong>Safari iPhone</strong>.</li>
+            <li>Ketuk tombol <strong>Bagikan (Share)</strong> di bawah Safari lalu pilih <strong>Tambah ke Layar Utama (Add to Home Screen)</strong> — ikon <strong>AnsConvert</strong> langsung terpasang sebagai aplikasi layar penuh.</li>
+            <li>Atau ketuk <strong>Download WebClip iPhone (.mobileconfig)</strong> di Safari iPhone lalu instal lewat <strong>Pengaturan → Profil Diunduh</strong>.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" id="scrollTopBtn" class="scroll-top-btn" aria-label="Kembali ke atas" title="Kembali ke atas">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15" />
+    </svg>
+  </button>
+
+  <script src="app.js"></script>
+</body>
+</html>
